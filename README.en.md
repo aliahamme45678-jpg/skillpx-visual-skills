@@ -4,6 +4,59 @@
 
 Give Cursor, Claude Code, Codex or Antigravity a short brief and, for an edit, the original image. Each workflow defines what to preserve, how to frame the shot and what to check before delivery.
 
+## One speaker, three edits
+
+| [Source · desktop scene](examples/source.png) | [Hero shot](ecommerce/hero-stage/SKILL.md) · volcanic rock at sunset |
+| :---: | :---: |
+| [![Orange speaker with a braided loop on an oak desk](examples/source.png)](examples/source.png) | [![Orange speaker on volcanic rock with warm directional light](examples/hero-stage.webp)](examples/hero-stage.webp) |
+| [White backdrop](ecommerce/white-sweep/SKILL.md) · clear the space inside the loop | [Selective recolor](ecommerce/product-recolor/SKILL.md) · cobalt blue housing |
+| [![Speaker isolated on white with its loop intact](examples/white-sweep.webp)](examples/white-sweep.webp) | [![Blue housing, silver grille and dial on the original desk](examples/product-recolor.webp)](examples/product-recolor.webp) |
+
+Each edit starts from the same AI-generated reference. Zoom in and you'll see slight changes to the grille pattern and a few off-white areas in the cutout. For strict product listings, mask the original hardware and check the background color before export.
+
+<details>
+<summary>Show the three original commands and the source image prompt</summary>
+
+Run any command from the repository root. Give your agent’s native image tool the resulting `prompt` and [source.png](examples/source.png). The script runs offline. These are the original Chinese briefs. You can write your own in English.
+
+```bash
+python -B -X utf8 scripts/visual.py hero-stage --mode prompt --brief "方形 1:1 产品广告。只换布景，保留橙色音箱、银色圆孔网罩、旋钮刻度、黑色指示孔与右侧编织挂绳。沿用原机位，稍拉远让挂绳也留足边距。让音箱立在深色粗粝火山岩台面，远处是从深酒红过渡到焦糖橙的落日色背景，左上斜射光在背景形成一道宽而柔的光弧，右侧阴影扎实。不要文字、道具和其他产品。" --ref "examples/source.png"
+
+python -B -X utf8 scripts/visual.py white-sweep --mode prompt --brief "白底商品图，1:1，保留整台橙色音箱及右侧编织挂绳，银色网罩、旋钮刻度、黑色指示孔不变。四周留白，挂绳中间露出白底。去掉桌面、书本、植物和投影。" --ref "examples/source.png"
+
+python -B -X utf8 scripts/visual.py product-recolor --mode prompt --brief "方形 1:1，保持原图机位、构图和桌面环境。只将橙色音箱塑料外壳换为饱和的钴蓝色，保留磨砂颗粒和明暗。银色网罩、银色旋钮与黑色刻度、指示孔、挂绳和背景都不要染蓝。" --ref "examples/source.png"
+```
+
+The original speaker prompt was as follows.
+
+> A square, candid but sharp product reference photo of a single original pocket-size portable loudspeaker standing on a light oak desk in a home studio. One charismatic unbranded industrial design: a squat horizontal rounded rectangular body (about 1.6 times wider than tall) with generous radiused corners, vivid tangerine orange satin injection-molded plastic housing. The front face has a single large circular fine-perforated brushed aluminium speaker grille on the LEFT, and on the RIGHT one much smaller knurled silver knob with one small black index line pointing straight up, with one tiny unlit black dot below. A short charcoal braided fabric loop emerges from the right side. No other controls. Absolutely no text, logos or watermark. See the entire object and loop, centered, together filling about 76% of the image width. Nearly frontal view from just above and slightly to the right, showing a little of top and right side. Soft daylight from upper left, credible contact shadow. Pale warm wall, slightly blurred stacked closed sketchbooks at the back left, hint of a plant in background, no other items touching the product, no hands. Natural, ordinary desktop context, like a designer's prototype shot on a good phone, believable tactility and crisp construction, no illustration, no UI, one photograph.
+
+</details>
+
+### Text to poster · Sunset Sessions
+
+<table>
+<tr>
+<td width="32%"><a href="examples/poster-design.webp"><img src="examples/poster-design.webp" alt="Sunset Sessions concept poster in orange and indigo"></a></td>
+<td><a href="social-media/poster-design/SKILL.md">Poster design</a> · 3:4<br><br>“Put the sunset and a vinyl record on the same horizon. Let the grooves turn into ripples on the water.”<br><br>This text-only brief pairs the speaker’s orange with deep indigo. No reference image was supplied.</td>
+</tr>
+</table>
+
+<details>
+<summary>Show the poster command</summary>
+
+```bash
+python -B -X utf8 scripts/visual.py poster-design --mode prompt --brief "竖版 3:4 音乐节概念海报。只印两行字，主标题「日落声场」，小字「SUNSET SESSIONS」。在温白粗纹纸上，用朱橙色落日和深靛蓝黑胶唱片共用一条地平线，密集的唱片刻纹过渡成水面波纹。大胆的现代中文黑体，像独立唱片厂牌的限色丝网印刷品。不要其他文字、标志、边框或实景样机。"
+```
+
+Send the resulting `prompt` to your agent’s native image tool.
+
+</details>
+
+All four examples use the agent’s native image tool. No SkillPX API calls were made. Click an image to inspect it at full size.
+
+## All 27 workflows
+
 | Category | Count | Workflows |
 | --- | ---: | --- |
 | E-commerce | 9 | [Product photo series](ecommerce/catalog-series/SKILL.md) · [Feature close-up](ecommerce/detail-panel/SKILL.md) · [Shoppable editorial](ecommerce/shopping-story/SKILL.md) · [Editorial product backdrop](ecommerce/hero-stage/SKILL.md) · [White background cutout](ecommerce/white-sweep/SKILL.md) · [Product retouching](ecommerce/surface-retouch/SKILL.md) · [Selective recoloring](ecommerce/product-recolor/SKILL.md) · [Photo balancing](ecommerce/image-polish/SKILL.md) · [A+ content panel](ecommerce/aplus-panel/SKILL.md) |

@@ -4,6 +4,59 @@
 
 给 Cursor、Claude Code、Codex 和 Antigravity 一句需求和一张原图。工作流会先确定要改哪里、哪些细节不能动，再安排构图、光线和交付检查。
 
+## 一张音箱图，三种商品图
+
+| [原图 · 桌面上的音箱](examples/source.png) | [主图布景](ecommerce/hero-stage/SKILL.md) · 火山岩与落日 |
+| :---: | :---: |
+| [![桌上的橙色音箱，右侧带编织挂绳](examples/source.png)](examples/source.png) | [![橙色音箱放在火山岩上，侧光打亮银色网罩](examples/hero-stage.webp)](examples/hero-stage.webp) |
+| [白底商品图](ecommerce/white-sweep/SKILL.md) · 清掉挂绳内的背景 | [局部换色](ecommerce/product-recolor/SKILL.md) · 只把外壳换成钴蓝 |
+| [![白底上的橙色音箱，挂绳完整](examples/white-sweep.webp)](examples/white-sweep.webp) | [![相同桌面上的蓝色音箱，旋钮和网罩仍为银色](examples/product-recolor.webp)](examples/product-recolor.webp) |
+
+三次编辑都从同一张 AI 生成的音箱原图开始。放大看，网孔排列略有变化，白底也有少量近白像素。商品规格要求严格时，用原图蒙版保留细节并校正底色。
+
+<details>
+<summary>查看三条原始生成指令和音箱原图提示词</summary>
+
+从仓库根目录任选一条运行。将输出中的 `prompt` 和 [source.png](examples/source.png) 一起交给 Agent 原生生图工具。脚本只生成提示词，不发网络请求。
+
+```bash
+python -B -X utf8 scripts/visual.py hero-stage --mode prompt --brief "方形 1:1 产品广告。只换布景，保留橙色音箱、银色圆孔网罩、旋钮刻度、黑色指示孔与右侧编织挂绳。沿用原机位，稍拉远让挂绳也留足边距。让音箱立在深色粗粝火山岩台面，远处是从深酒红过渡到焦糖橙的落日色背景，左上斜射光在背景形成一道宽而柔的光弧，右侧阴影扎实。不要文字、道具和其他产品。" --ref "examples/source.png"
+
+python -B -X utf8 scripts/visual.py white-sweep --mode prompt --brief "白底商品图，1:1，保留整台橙色音箱及右侧编织挂绳，银色网罩、旋钮刻度、黑色指示孔不变。四周留白，挂绳中间露出白底。去掉桌面、书本、植物和投影。" --ref "examples/source.png"
+
+python -B -X utf8 scripts/visual.py product-recolor --mode prompt --brief "方形 1:1，保持原图机位、构图和桌面环境。只将橙色音箱塑料外壳换为饱和的钴蓝色，保留磨砂颗粒和明暗。银色网罩、银色旋钮与黑色刻度、指示孔、挂绳和背景都不要染蓝。" --ref "examples/source.png"
+```
+
+音箱原图使用以下提示词生成。
+
+> A square, candid but sharp product reference photo of a single original pocket-size portable loudspeaker standing on a light oak desk in a home studio. One charismatic unbranded industrial design: a squat horizontal rounded rectangular body (about 1.6 times wider than tall) with generous radiused corners, vivid tangerine orange satin injection-molded plastic housing. The front face has a single large circular fine-perforated brushed aluminium speaker grille on the LEFT, and on the RIGHT one much smaller knurled silver knob with one small black index line pointing straight up, with one tiny unlit black dot below. A short charcoal braided fabric loop emerges from the right side. No other controls. Absolutely no text, logos or watermark. See the entire object and loop, centered, together filling about 76% of the image width. Nearly frontal view from just above and slightly to the right, showing a little of top and right side. Soft daylight from upper left, credible contact shadow. Pale warm wall, slightly blurred stacked closed sketchbooks at the back left, hint of a plant in background, no other items touching the product, no hands. Natural, ordinary desktop context, like a designer's prototype shot on a good phone, believable tactility and crisp construction, no illustration, no UI, one photograph.
+
+</details>
+
+### 从文字到海报 · 日落声场
+
+<table>
+<tr>
+<td width="32%"><a href="examples/poster-design.webp"><img src="examples/poster-design.webp" alt="日落声场音乐节概念海报"></a></td>
+<td><a href="social-media/poster-design/SKILL.md">海报设计</a> · 3:4<br><br>「让落日与黑胶唱片共用一条地平线，让唱片刻纹延伸为水波。」<br><br>只给文字，不传音箱图。画面沿用橙色，用深靛蓝压住下半幅。</td>
+</tr>
+</table>
+
+<details>
+<summary>查看海报生成指令</summary>
+
+```bash
+python -B -X utf8 scripts/visual.py poster-design --mode prompt --brief "竖版 3:4 音乐节概念海报。只印两行字，主标题「日落声场」，小字「SUNSET SESSIONS」。在温白粗纹纸上，用朱橙色落日和深靛蓝黑胶唱片共用一条地平线，密集的唱片刻纹过渡成水面波纹。大胆的现代中文黑体，像独立唱片厂牌的限色丝网印刷品。不要其他文字、标志、边框或实景样机。"
+```
+
+将输出中的 `prompt` 直接交给 Agent 原生生图工具。
+
+</details>
+
+以上四个工作流示例均由 Agent 原生生图工具生成，未调用 SkillPX API。点击图片可查看大图。
+
+## 27 个工作流
+
 | 分类 | 数量 | 工作流 |
 | --- | ---: | --- |
 | 电商设计 | 9 | [商品套图](ecommerce/catalog-series/SKILL.md) · [商品详情配图](ecommerce/detail-panel/SKILL.md) · [卖货图文](ecommerce/shopping-story/SKILL.md) · [高级主图背景](ecommerce/hero-stage/SKILL.md) · [白底商品图](ecommerce/white-sweep/SKILL.md) · [商品图精修](ecommerce/surface-retouch/SKILL.md) · [商品换色](ecommerce/product-recolor/SKILL.md) · [图像优化](ecommerce/image-polish/SKILL.md) · [A+ 模块图](ecommerce/aplus-panel/SKILL.md) |
