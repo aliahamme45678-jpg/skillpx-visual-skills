@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.log
+*.bin
+*.jpg
+*.jpeg
+*.png
+*.webp
+outputs/
+private/
+.DS_Store
