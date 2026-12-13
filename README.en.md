@@ -4,6 +4,18 @@
 
 Give Cursor, Claude Code, Codex or Antigravity a short brief and, for an edit, the original image. Each workflow defines what to preserve, how to frame the shot and what to check before delivery.
 
+[**Browse all 27 examples →**](examples/README.md) · Compare inputs, inspect outputs and copy each command.
+
+<table>
+<tr>
+<td width="20%" align="center"><a href="examples/ecommerce.md"><img src="examples/preview/shopping-story.webp" alt="Shoppable editorial"><br>E-commerce</a></td>
+<td width="20%" align="center"><a href="examples/social-media.md"><img src="examples/preview/rednote-cover.webp" alt="Xiaohongshu cover"><br>Social media</a></td>
+<td width="20%" align="center"><a href="examples/fashion-model.md"><img src="examples/preview/virtual-try-on.webp" alt="Virtual try-on"><br>Fashion &amp; styling</a></td>
+<td width="20%" align="center"><a href="examples/image-processing.md"><img src="examples/preview/fabric-swap.webp" alt="Fabric substitution"><br>Image processing</a></td>
+<td width="20%" align="center"><a href="examples/creative-tools.md"><img src="examples/preview/avatar-design.webp" alt="Original avatar"><br>Creative tools</a></td>
+</tr>
+</table>
+
 ## One speaker, three edits
 
 | [Source · desktop scene](examples/source.png) | [Hero shot](ecommerce/hero-stage/SKILL.md) · volcanic rock at sunset |

@@ -4,6 +4,18 @@
 
 给 Cursor、Claude Code、Codex 和 Antigravity 一句需求和一张原图。工作流会先确定要改哪里、哪些细节不能动，再安排构图、光线和交付检查。
 
+[**查看全部 27 个场景实图 →**](examples/README.md)　可看原图对比、复制指令，点击下图进入分类。
+
+<table>
+<tr>
+<td width="20%" align="center"><a href="examples/ecommerce.md"><img src="examples/preview/shopping-story.webp" alt="卖货图文"><br>电商设计</a></td>
+<td width="20%" align="center"><a href="examples/social-media.md"><img src="examples/preview/rednote-cover.webp" alt="小红书封面"><br>自媒体创作</a></td>
+<td width="20%" align="center"><a href="examples/fashion-model.md"><img src="examples/preview/virtual-try-on.webp" alt="服装试穿"><br>模特穿戴</a></td>
+<td width="20%" align="center"><a href="examples/image-processing.md"><img src="examples/preview/fabric-swap.webp" alt="换面料"><br>图像处理</a></td>
+<td width="20%" align="center"><a href="examples/creative-tools.md"><img src="examples/preview/avatar-design.webp" alt="头像设计"><br>智能设计</a></td>
+</tr>
+</table>
+
 ## 一张音箱图，三种商品图
 
 | [原图 · 桌面上的音箱](examples/source.png) | [主图布景](ecommerce/hero-stage/SKILL.md) · 火山岩与落日 |
@@ -118,7 +130,7 @@ python scripts/visual.py poster-design --model nano-banana-3 --tier 8K --ratio 1
 
 发布时[公开目录](https://api.skillpx.com/api/v1/developer/models)共 12 款，均支持文生图和参考图编辑。价格以实时目录为准，确认失败不扣费。每次请求只出一张，超时参数为 180 秒，不自动重试。相同输入会得到同一个 `Idempotency-Key`。超时或 409 先查[用量记录](https://skillpx.com/developer?view=usage)，有意再生成新版本时另指定 `--idempotency-key`。及时保存返回的图片链接对应的文件。
 
-**远程 MCP** 通过 [MCP 接入页](https://skillpx.com/mcp) 获取独立的 MCP Key，连接 `https://api.skillpx.com/mcp`（Streamable HTTP）。下方是 Cursor 用户配置片段，启动客户端前设置 `SKILLPX_MCP_KEY`。[其他客户端配置](https://api.skillpx.com/en/mcp-image-server/)
+**远程 MCP** 通过 [MCP 接入页](https://skillpx.com/mcp) 获取独立的 MCP Key，连接 `https://api.skillpx.com/mcp`（Streamable HTTP）。下方是 Cursor 用户配置片段，启动客户端前设置 `SKILLPX_MCP_KEY`。[其他客户端配置](https://api.skillpx.com/docs/mcp/cursor-image-mcp/)
 
 ```json
 {
